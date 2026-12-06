@@ -51,9 +51,26 @@ class Api::V1::JourneysController < ApplicationController
         next if journey.blank?
 
         existing = @user.journeys.find_by(uuid: journey[:uuid])
-        existing.parts.each { |part| part.destroy! } if existing.present?
+        attrs = journey.to_h
+        # Remove the part attributes from the journey so they can be conditionally added back if they've changed
+        # If we don't remove them, Rails will add them again when calling existing.update
+        incoming_parts = attrs.delete(:parts_attributes)
 
-        @user.journeys.find_or_initialize_by(uuid: journey[:uuid]).update!(journey)
+        if existing
+          current_parts = existing.parts.order(:id).pluck(:line, :station)
+          new_parts = incoming_parts.map { |part| [ part[:line], part[:station] ] }
+
+          # If the journey parts have changed, replace the existing ones with the incoming ones
+          if current_parts != new_parts
+            existing.parts.destroy_all
+            attrs[:parts_attributes] = incoming_parts
+          end
+
+          existing.update!(attrs)
+        else
+          attrs[:parts_attributes] = incoming_parts
+          @user.journeys.create!(attrs)
+        end
       end
     end
 
