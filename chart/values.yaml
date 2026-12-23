@@ -21,7 +21,6 @@ secretKeyBase:
     name: stationary-sync-secret
     key: secret_key_base
 
-base_domain: "stationary-sync.example"
 database:
   adapter: "postgresql"
   host: "localhost"
@@ -37,5 +36,9 @@ database:
       key: database_password
   pool: 5
   timeout: 5000
+
+auth:
+  audience: "stationary-sync"
+  issuer: "https://auth.tangledwires.co.uk/realms/master"
 
 trusted_proxies: []

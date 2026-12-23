@@ -26,13 +26,15 @@ spec:
             - name: SECRET_KEY_BASE
               valueFrom: {{ toJson .secretKeyBase }}
 
-            - name: STATIONARY_SYNC_BASE_DOMAIN
-              value: {{ quote .base_domain }}
-
             - name: STATIONARY_SYNC_DATABASE_USERNAME
               value: {{ quote .database.username }}
             - name: STATIONARY_SYNC_DATABASE_PASSWORD
               valueFrom: {{ toJson .database.password }}
+
+            - name: STATIONARY_SYNC_AUTH_AUDIENCE
+              value: {{ quote .auth.audience }}
+            - name: STATIONARY_SYNC_AUTH_ISSUER
+              value: {{ quote .auth.issuer }}
 
             - name: STATIONARY_SYNC_TRUSTED_PROXIES
               value: {{ .trusted_proxies | join "," | quote }}

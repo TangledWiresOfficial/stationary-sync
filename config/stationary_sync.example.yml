@@ -1,0 +1,8 @@
+shared:
+  auth:
+    # The audience to validate tokens against
+    audience: "stationary-sync"
+    # The issuer of tokens
+    issuer: "https://auth.tangledwires.co.uk/realms/master"
+  # A list of addresses that will be trusted as proxies when checking IP addresses of incoming requests
+  trusted_proxies: []

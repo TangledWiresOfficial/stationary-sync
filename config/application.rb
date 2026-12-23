@@ -1,3 +1,5 @@
+require_relative "../app/lib/stationary_sync/config"
+
 require_relative "boot"
 
 require "rails/all"
@@ -30,5 +32,9 @@ module StationarySync
     config.api_only = true
 
     config.require_master_key = false
+
+    config.stationary_sync = StationarySync::Config.load
+
+    config.action_dispatch.trusted_proxies = ActionDispatch::RemoteIp::TRUSTED_PROXIES + config.stationary_sync[:trusted_proxies].map { |proxy| IPAddr.new(proxy) }
   end
 end

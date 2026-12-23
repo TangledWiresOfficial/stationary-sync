@@ -12,33 +12,36 @@ module Utils
         token,
         nil,
         true,
+
         algorithm: "RS256",
         jwks: fetch_keys,
 
         verify_iss: true,
-        iss: "https://auth.tangledwires.co.uk/realms/master",
+        iss: Rails.application.config.stationary_sync[:auth][:issuer],
 
         verify_aud: true,
-        aud: "stationary-sync",
+        aud: Rails.application.config.stationary_sync[:auth][:audience],
 
         verify_expiration: true
       )
 
       decoded.first
-    rescue JWT::DecodeError => e # This can happen if the signing keys have changed
+    rescue JWT::VerificationError => e # This can happen if the signing keys have changed
       puts e
       puts "Refreshing JWKS"
       Rails.cache.delete("jwks")
       nil
     rescue => e
-      puts e.backtrace
+      puts e
+      nil
     end
 
     private
 
     def self.fetch_keys
       Rails.cache.fetch("jwks", expires_in: 2.hours) do
-        JSON.parse(Net::HTTP.get(URI("https://auth.tangledwires.co.uk/realms/master/protocol/openid-connect/certs")), symbolize_names: true)
+        openid_config = JSON.parse(Net::HTTP.get(URI(Rails.application.config.stationary_sync[:auth][:issuer] + "/.well-known/openid-configuration")), symbolize_names: true)
+        JSON.parse(Net::HTTP.get(URI(openid_config[:jwks_uri])), symbolize_names: true)
       end
     end
   end
