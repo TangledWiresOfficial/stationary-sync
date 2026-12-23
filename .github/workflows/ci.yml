@@ -79,6 +79,9 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Copy config file
+        run: cp config/stationary_sync.example.yml config/stationary_sync.yml
+
       - name: Run tests
         env:
           RAILS_ENV: test
