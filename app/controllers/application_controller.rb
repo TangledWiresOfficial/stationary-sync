@@ -1,6 +1,4 @@
 class ApplicationController < ActionController::API
-  before_action :require_auth!
-
   def require_auth!
     if Utils::Auth.test_data && Rails.env.test?
       token = "FAKE"

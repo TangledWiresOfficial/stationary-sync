@@ -1,4 +1,6 @@
 class Api::V1::JourneysController < ApplicationController
+  before_action :require_auth!
+
   before_action :set_journey, only: [ :show, :update, :destroy ]
 
   def index

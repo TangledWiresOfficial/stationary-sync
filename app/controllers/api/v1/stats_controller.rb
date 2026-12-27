@@ -1,6 +1,4 @@
 class Api::V1::StatsController < ApplicationController
-  skip_before_action :require_auth!
-
   def index
     station_visits = Hash.new(0)
     stations_visited = []

@@ -1,6 +1,4 @@
 class RootController < ApplicationController
-  skip_before_action :require_auth!
-
   def index
     name = <<~'EOF'
  ____  _        _   _                                ____
