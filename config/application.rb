@@ -35,6 +35,6 @@ module StationarySync
 
     config.stationary_sync = StationarySync::Config.load
 
-    config.action_dispatch.trusted_proxies = ActionDispatch::RemoteIp::TRUSTED_PROXIES + config.stationary_sync[:trusted_proxies].map { |proxy| IPAddr.new(proxy) }
+    config.action_dispatch.trusted_proxies = ActionDispatch::RemoteIp::TRUSTED_PROXIES + config.stationary_sync[:trusted_proxies].map { |proxy| IPAddr.new(proxy) } unless config.stationary_sync[:trusted_proxies].nil?
   end
 end
